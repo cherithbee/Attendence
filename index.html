@@ -9,6 +9,11 @@
 <body>
     <div class="container">
         <div class="dashboard">
+            <!-- Clock Display -->
+            <div class="clock-display">
+                <span id="clockTime">00:00:00</span>
+            </div>
+
             <!-- Header Section -->
             <div class="header">
                 <h1>Student Attendance System</h1>
@@ -43,6 +48,18 @@
                 <div id="statusMessage" class="status-message"></div>
             </div>
 
+            <!-- Statistics Section - Top -->
+            <div class="stats-section-top">
+                <div class="stat-card-top">
+                    <span class="stat-label">Total Check-Ins</span>
+                    <span class="stat-value" id="totalCheckInsTop">0</span>
+                </div>
+                <div class="stat-card-top">
+                    <span class="stat-label">Unique Students Today</span>
+                    <span class="stat-value" id="uniqueStudentsToday">0</span>
+                </div>
+            </div>
+
             <!-- History Section -->
             <div class="history-section">
                 <div class="history-header">
@@ -51,6 +68,17 @@
                         <button id="exportBtn" class="export-btn">📥 Export CSV</button>
                         <button id="clearBtn" class="clear-btn">Clear All</button>
                     </div>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="search-bar-container">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        class="search-bar"
+                        placeholder="🔍 Search by Student ID or Name..."
+                        autocomplete="off"
+                    >
                 </div>
                 
                 <div class="table-wrapper">
@@ -72,13 +100,7 @@
                     </table>
                 </div>
 
-                <!-- Statistics Section -->
-                <div class="stats-section">
-                    <div class="stat-card">
-                        <span class="stat-label">Total Check-Ins</span>
-                        <span class="stat-value" id="totalCheckIns">0</span>
-                    </div>
-                </div>
+
             </div>
         </div>
     </div>

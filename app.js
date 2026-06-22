@@ -11,10 +11,17 @@ class AttendanceApp {
         this.statusMessage = document.getElementById('statusMessage');
         this.historyTableBody = document.getElementById('historyTableBody');
         this.clearBtn = document.getElementById('clearBtn');
-        this.totalCheckInsDisplay = document.getElementById('totalCheckIns');
+        this.totalCheckInsDisplay = document.getElementById('totalCheckInsTop');
+        this.uniqueStudentsDisplay = document.getElementById('uniqueStudentsToday');
+        this.searchInput = document.getElementById('searchInput');
+        this.clockDisplay = document.getElementById('clockTime');
 
         // Local Storage Key
         this.storageKey = 'attendanceRecords';
+
+        // Filter state
+        this.filteredRecords = [];
+        this.currentSearchTerm = '';
 
         // Initialize
         this.init();
@@ -34,6 +41,11 @@ class AttendanceApp {
         });
         this.clearBtn.addEventListener('click', () => this.handleClearAll());
         document.getElementById('exportBtn').addEventListener('click', () => this.exportToCSV());
+        this.searchInput.addEventListener('input', (e) => this.handleSearch(e));
+
+        // Initialize clock and update every second
+        this.updateClock();
+        setInterval(() => this.updateClock(), 1000);
 
         // Display initial history
         this.displayHistory();
@@ -55,6 +67,12 @@ class AttendanceApp {
         const minutes = String(now.getMinutes()).padStart(2, '0');
         const seconds = String(now.getSeconds()).padStart(2, '0');
         return `${hours}:${minutes}:${seconds}`;
+    }
+
+    // Update clock display
+    updateClock() {
+        const timeString = this.getCurrentTime();
+        this.clockDisplay.textContent = timeString;
     }
 
     // Handle Check-In
@@ -124,6 +142,25 @@ class AttendanceApp {
         }, 3000);
     }
 
+    // Handle search/filter
+    handleSearch(event) {
+        this.currentSearchTerm = event.target.value.trim().toLowerCase();
+        this.displayHistory();
+    }
+
+    // Filter records based on search term
+    filterRecords(records) {
+        if (!this.currentSearchTerm) {
+            return records;
+        }
+
+        return records.filter(record => {
+            const studentId = record.studentId.toLowerCase();
+            const studentName = record.studentName.toLowerCase();
+            return studentId.includes(this.currentSearchTerm) || studentName.includes(this.currentSearchTerm);
+        });
+    }
+
     // Display history in table
     displayHistory() {
         // Clear existing rows
@@ -133,7 +170,7 @@ class AttendanceApp {
             // Show empty state
             const emptyRow = document.createElement('tr');
             emptyRow.className = 'empty-row';
-            emptyRow.innerHTML = '<td colspan="4">No check-ins yet. Start by checking in a student.</td>';
+            emptyRow.innerHTML = '<td colspan="5">No check-ins yet. Start by checking in a student.</td>';
             this.historyTableBody.appendChild(emptyRow);
             this.updateStats();
             return;
@@ -146,8 +183,21 @@ class AttendanceApp {
             return dateB - dateA;
         });
 
+        // Filter records based on search term
+        this.filteredRecords = this.filterRecords(sortedRecords);
+
+        // Show empty state if no results match search
+        if (this.filteredRecords.length === 0) {
+            const emptyRow = document.createElement('tr');
+            emptyRow.className = 'empty-row';
+            emptyRow.innerHTML = '<td colspan="5">No matching check-ins found.</td>';
+            this.historyTableBody.appendChild(emptyRow);
+            this.updateStats();
+            return;
+        }
+
         // Create table rows
-        sortedRecords.forEach((record) => {
+        this.filteredRecords.forEach((record) => {
             const row = document.createElement('tr');
             row.innerHTML = `
                 <td>${this.escapeHtml(record.studentId)}</td>
@@ -192,9 +242,23 @@ class AttendanceApp {
         }
     }
 
+    // Get today's date
+    getTodayDate() {
+        return this.getCurrentDate();
+    }
+
+    // Get unique students today
+    getUniqeStudentsToday() {
+        const today = this.getTodayDate();
+        const todaysRecords = this.records.filter(record => record.date === today);
+        const uniqueStudentIds = new Set(todaysRecords.map(record => record.studentId));
+        return uniqueStudentIds.size;
+    }
+
     // Update statistics
     updateStats() {
         this.totalCheckInsDisplay.textContent = this.records.length;
+        this.uniqueStudentsDisplay.textContent = this.getUniqeStudentsToday();
     }
 
     // Save records to localStorage
