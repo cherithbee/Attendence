@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Attendance Check-In</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="dashboard">
+            <!-- Header Section -->
+            <div class="header">
+                <h1>Student Attendance System</h1>
+                <p class="subtitle">Check-In Portal</p>
+            </div>
+
+            <!-- Check-In Section -->
+            <div class="check-in-section">
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="studentIdInput">Student ID</label>
+                        <input 
+                            type="text" 
+                            id="studentIdInput" 
+                            placeholder="Enter student ID" 
+                            autocomplete="off"
+                        >
+                    </div>
+                    <div class="input-group">
+                        <label for="studentNameInput">Student Name</label>
+                        <input 
+                            type="text" 
+                            id="studentNameInput" 
+                            placeholder="Enter student name" 
+                            autocomplete="off"
+                        >
+                    </div>
+                </div>
+                <button id="checkInBtn" class="check-in-btn">
+                    <span class="btn-text">Check In</span>
+                </button>
+                <div id="statusMessage" class="status-message"></div>
+            </div>
+
+            <!-- History Section -->
+            <div class="history-section">
+                <div class="history-header">
+                    <h2>Check-In History</h2>
+                    <div class="header-actions">
+                        <button id="exportBtn" class="export-btn">📥 Export CSV</button>
+                        <button id="clearBtn" class="clear-btn">Clear All</button>
+                    </div>
+                </div>
+                
+                <div class="table-wrapper">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Student Name</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                            <tr class="empty-row">
+                                <td colspan="5">No check-ins yet. Start by checking in a student.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Statistics Section -->
+                <div class="stats-section">
+                    <div class="stat-card">
+                        <span class="stat-label">Total Check-Ins</span>
+                        <span class="stat-value" id="totalCheckIns">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
